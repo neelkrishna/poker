@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Texas Hold'em - Single Player</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-title">Hold'em Royale</div>
+          <div class="brand-sub">Single Player Texas Hold'em</div>
+        </div>
+        <div class="config">
+          <label class="field">
+            <span>Bots</span>
+            <select id="botCount">
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+              <option value="6">6</option>
+              <option value="7">7</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Monte Carlo</span>
+            <select id="mcLevel">
+              <option value="200">Fast</option>
+              <option value="400" selected>Balanced</option>
+              <option value="800">Deep</option>
+            </select>
+          </label>
+          <button id="newGameBtn">New Game</button>
+        </div>
+      </header>
+
+      <main class="table-area">
+        <div class="table">
+          <div class="table-glow"></div>
+          <div class="board">
+            <div class="stage" id="stageLabel">Preflop</div>
+            <div class="community" id="communityCards"></div>
+            <div class="pot" id="potLabel">Pot: 0</div>
+          </div>
+          <div class="seats" id="seats"></div>
+        </div>
+
+        <aside class="sidebar">
+          <section class="panel">
+            <h2>Action</h2>
+            <div class="row">
+              <div class="status" id="statusLabel">Waiting...</div>
+            </div>
+            <div class="row">
+              <div class="label">To Call</div>
+              <div class="value" id="toCallLabel">0</div>
+            </div>
+            <div class="row">
+              <div class="label">Current Bet</div>
+              <div class="value" id="currentBetLabel">0</div>
+            </div>
+            <div class="row">
+              <div class="label">Your Stack</div>
+              <div class="value" id="playerStackLabel">1000</div>
+            </div>
+            <div class="bet-control">
+              <input id="betSlider" type="range" min="0" max="1000" value="0" />
+              <div class="bet-values">
+                <span id="betMin">0</span>
+                <span id="betAmount">0</span>
+                <span id="betMax">0</span>
+              </div>
+            </div>
+            <div class="actions">
+              <button id="foldBtn">Fold</button>
+              <button id="checkCallBtn">Check</button>
+              <button id="betRaiseBtn">Bet</button>
+              <button id="allInBtn">All In</button>
+            </div>
+          </section>
+
+          <section class="panel log">
+            <h2>Hand Log</h2>
+            <div id="log"></div>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
